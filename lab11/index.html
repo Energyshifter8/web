@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Лаб 11: DOM ба Event — tab, lightbox, like, аюулгүй хайлттай зургийн цомог">
+  <title>Лаборатори 11: DOM ба Event</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%2319703E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/counter.js" defer></script>
+  <script src="js/tabs.js" defer></script>
+  <script src="js/lightbox.js" defer></script>
+  <script src="js/echo.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Агуулга руу алгасах</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <svg class="logo-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+        <path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      Зургийн цомог
+    </a>
+    <input class="menu-toggle" type="checkbox" id="menu-toggle">
+    <label class="menu-button" for="menu-toggle">&#9776; Цэс</label>
+    <nav class="site-nav" aria-label="Үндсэн цэс">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="../lab04/index.html">Нүүр</a></li>
+        <li><a class="nav-link" href="#gallery">Галерей</a></li>
+        <li><a class="nav-link" href="test.html">Тест</a></li>
+        <li><button class="theme-button" type="button" aria-pressed="false">Харанхуй горим</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="hero">
+      <h1 class="hero-title">DOM ба Event</h1>
+      <p class="hero-text">
+        Газраар нь tab-аар шүүх, нэрээр хайх, like дарах, зургийг томоор харах.
+        Бүгдийг хулганагүйгээр хийж болно: <kbd>Tab</kbd>, сум, <kbd>Enter</kbd>, <kbd>Esc</kbd>.
+      </p>
+    </section>
+
+    <section id="gallery" class="section">
+      <h2 class="section-title">Галерей</h2>
+
+      <div class="toolbar">
+        <div class="tabs" role="tablist" id="place-tabs" aria-label="Газраар шүүх">
+          <button class="tab" type="button" role="tab" id="tab-all" data-tab="all" aria-controls="gallery-panel">Бүгд</button>
+          <button class="tab" type="button" role="tab" id="tab-sea" data-tab="Далай" aria-controls="gallery-panel">Далай</button>
+          <button class="tab" type="button" role="tab" id="tab-mountain" data-tab="Уул" aria-controls="gallery-panel">Уул</button>
+          <button class="tab" type="button" role="tab" id="tab-forest" data-tab="Ой" aria-controls="gallery-panel">Ой</button>
+        </div>
+
+        <div class="filter-field search-field" role="search">
+          <label class="field-label" for="search">Нэрээр хайх</label>
+          <input class="field-input" type="search" id="search" placeholder="жишээ: уул" autocomplete="off">
+        </div>
+      </div>
+
+      <p class="echo" id="search-echo" role="status" aria-live="polite"></p>
+      <p class="stats" id="liked-stats"></p>
+
+      <div role="tabpanel" id="gallery-panel" aria-labelledby="tab-all">
+        <ul class="gallery" id="gallery-list"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Зураг томоор харах">
+    <figure class="lightbox-figure">
+      <img class="lightbox-image" src="" alt="" width="800" height="600">
+      <figcaption class="lightbox-caption"></figcaption>
+    </figure>
+    <div class="lightbox-controls">
+      <button class="lightbox-prev" type="button" aria-label="Өмнөх зураг">&larr;</button>
+      <button class="lightbox-close" type="button" autofocus>Хаах (Esc)</button>
+      <button class="lightbox-next" type="button" aria-label="Дараагийн зураг">&rarr;</button>
+    </div>
+  </dialog>
+
+  <p class="back-link"><a href="../lab04/index.html">← Нүүр хуудас руу буцах</a></p>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Болд Тэмүүлэн</p>
+    <p>Зургууд: <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a></p>
+  </footer>
+
+</body>
+</html>
