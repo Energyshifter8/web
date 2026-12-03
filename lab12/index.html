@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лаборатори 12: Асинхрон JavaScript</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js" defer></script>
+  <script src="js/async.js" defer></script>
+  <script src="js/mockApi.js" defer></script>
+  <script src="js/checker.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Агуулга руу алгасах</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <svg class="logo-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+        <path d="M3 7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a2 2 0 0 0 0 4v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M15 6v12" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/>
+      </svg>
+      Сугалаа шалгагч
+    </a>
+    <input class="menu-toggle" type="checkbox" id="menu-toggle">
+    <label class="menu-button" for="menu-toggle">&#9776; Цэс</label>
+    <nav class="site-nav" aria-label="Үндсэн цэс">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="../lab04/index.html">Нүүр</a></li>
+        <li><a class="nav-link" href="#check">Шалгах</a></li>
+        <li><a class="nav-link" href="#timing">Хурд</a></li>
+        <li><button class="theme-button" type="button" aria-pressed="false">Харанхуй горим</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="hero">
+      <h1 class="hero-title">Сугалааны дугаар шалгах</h1>
+      <p class="hero-text">
+        Дугааруудыг жишиг сервер рүү асинхроноор илгээнэ. Сервер 200–900 мс хоцорч хариулдаг,
+        10% магадлалтай алдаа өгдөг. Нэг хүсэлт 1 секундээс удвал timeout, алдаа гарвал 1 удаа дахин оролдоно.
+      </p>
+    </section>
+
+    <section id="check" class="section">
+      <h2 class="section-title">Дугаар шалгах</h2>
+
+      <form id="check-form" class="feedback-form check-form" aria-busy="false" novalidate>
+        <div class="field">
+          <label class="field-label" for="numbers">Сугалааны дугаарууд (6 оронтой, зай эсвэл мөрөөр тусгаарлана)</label>
+          <textarea class="field-input" id="numbers" name="numbers" rows="5" spellcheck="false">123456
+654321
+777777
+12ab56
+246810
+111111
+000000
+999999</textarea>
+          <p class="field-hint">Хожсон дугаарууд: 123456, 777777, 246810, 111111, 000001</p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="limit">Нэгэн зэрэг илгээх хүсэлт (limit)</label>
+          <select class="field-input" id="limit" name="limit">
+            <option value="1">1 (дараалан)</option>
+            <option value="3" selected>3</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+
+        <div class="check-actions">
+          <button class="submit-button" id="check-button" type="submit">Шалгах</button>
+          <button class="reset-button" id="cancel-button" type="button" disabled>Цуцлах</button>
+        </div>
+      </form>
+
+      <p class="summary" id="summary" role="status" aria-live="polite"></p>
+      <ol class="results" id="results"></ol>
+    </section>
+
+    <section id="timing" class="section">
+      <h2 class="section-title">Хурд харьцуулах</h2>
+      <p>5 дугаарыг сервер бүр яг 300 мс хариулдаг үед дараалан, 3-аар, бүгдийг зэрэг шалгана.</p>
+      <button class="submit-button" id="timing-button" type="button">Хэмжих</button>
+      <div class="table-wrap">
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th scope="col">Арга</th>
+              <th scope="col">limit</th>
+              <th scope="col">Онолоор</th>
+              <th scope="col">Хэмжсэн</th>
+            </tr>
+          </thead>
+          <tbody id="timing-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <p class="back-link"><a href="../lab04/index.html">← Нүүр хуудас руу буцах</a></p>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Болд Тэмүүлэн</p>
+  </footer>
+
+</body>
+</html>
